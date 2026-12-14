@@ -1,39 +1,33 @@
 package com.estudio.tatuajes;
 
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.lang.reflect.Type;
-import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 
 public class LectorTatuajesJson {
-
     public static void main(String[] args) {
-        String rutaRecurso = "/tatuajes.json";
-        InputStream flujoArchivo = LectorTatuajesJson.class.getResourceAsStream(rutaRecurso);
+        RepositorioTatuajes repositorio = new RepositorioTatuajes();
+        GestorSalida gestorSalida = new GestorSalida();
+        List<Tatuaje> tatuajesValidos = new ArrayList<>();
 
-        if (flujoArchivo == null) {
-            System.out.println("No se encontro el archivo JSON en: " + rutaRecurso);
-            return;
-        }
+        try {
+            // 1. Leer el JSON desde el repositorio
+            List<Tatuaje> todos = repositorio.cargarDesdeJson("/tatuajes.json");
 
-        Gson gson = new Gson();
-        Type tipoListaTatuajes = new TypeToken<List<Tatuaje>>() {}.getType();
-
-        try (InputStreamReader lector = new InputStreamReader(flujoArchivo, StandardCharsets.UTF_8)) {
-            List<Tatuaje> tatuajes = gson.fromJson(lector, tipoListaTatuajes);
-
-            System.out.println("=== CATALOGO DE TATUAJES MINIMALISTAS DE DINOSAURIOS ===");
-            for (Tatuaje t : tatuajes) {
-                System.out.println("ID: " + t.getId()
-                        + " | Diseno: " + t.getNombre()
-                        + " | Insumos: " + t.getInsumos()
-                        + " | Precio: $" + t.getPrecio());
+            // 2. Validar cada tatuaje antes de aceptarlo
+            for (Tatuaje t : todos) {
+                try {
+                    ValidadorTatuaje.validar(t);
+                    tatuajesValidos.add(t);
+                } catch (Exception e) {
+                    System.err.println("Registro descartado -> " + e.getMessage());
+                }
             }
+
+            // 3. Exportar por el canal que elija el usuario (Consola, Log o HTML)
+            gestorSalida.exportar(tatuajesValidos);
+
         } catch (Exception e) {
-            System.out.println("Error al leer el archivo JSON: " + e.getMessage());
+            System.err.println("Error crítico en el sistema: " + e.getMessage());
         }
     }
 }
