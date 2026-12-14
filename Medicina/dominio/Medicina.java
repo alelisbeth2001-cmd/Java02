@@ -1,3 +1,5 @@
+package java02.dominio;
+
 public class Medicina
 {
 	//definición de atributos
