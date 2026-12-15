@@ -6,17 +6,15 @@ import java.util.ArrayList;
 import java.nio.file.Path;
 import java.nio.file.Files;
 
-public class MedicinaRepositorioTXT {
+public class MedicinaRepositorioTXT implements MedicinaRepositorio {
 
-    // Atributos
     private String nombreArchivo;
 
-    // Constructor, comparte el mismo nombre de su clase
     public MedicinaRepositorioTXT(String nombreArchivo) {
         this.nombreArchivo = nombreArchivo;
     }
 
-    // Metodos
+    @Override
     public List<Medicina> getAll() {
         List<Medicina> lista = new ArrayList<>();
         try {

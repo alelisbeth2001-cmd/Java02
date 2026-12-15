@@ -7,16 +7,15 @@ import java.nio.file.Path;
 import java.nio.file.Files;
 import com.google.gson.*;
 
-public class MedicinaRepositorioJSON {
-    // Atributos
+public class MedicinaRepositorioJSON implements MedicinaRepositorio {
+
     private String nombreArchivo;
 
-    // Constructor
     public MedicinaRepositorioJSON(String nombreArchivo) {
         this.nombreArchivo = nombreArchivo;
     }
 
-    // Metodos
+    @Override
     public List<Medicina> getAll() {
         List<Medicina> lista = new ArrayList<>();
         try {

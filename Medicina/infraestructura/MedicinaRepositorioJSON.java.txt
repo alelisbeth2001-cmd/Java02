@@ -8,7 +8,9 @@ import java.nio.file.Files;
 
 import com.google.gson.*;
 
-public class MedicinaRepositorioJSON{
+import java02.infraestructura.MedicinaRepositorio;
+
+public class MedicinaRepositorioJSON MedicinaRepositorio {
 //Atributos
 private String nombreArchivo;
 //Constructor
@@ -17,7 +19,7 @@ public MedicinaRepositorioJSON(String nombreArchivo){
 	}
 
 //Metodos
-
+@Override
 public List<Medicina> getAll(){
 
 try{

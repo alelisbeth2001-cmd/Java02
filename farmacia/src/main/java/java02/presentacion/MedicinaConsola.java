@@ -7,10 +7,11 @@ import java.util.List;
 
 
 
-public class MedicinaConsola{
+public class MedicinaConsola implements MedicinaSalida{
 //Atributos
 //Constructor
 //Metodos
+@Override
 	public void show(List<Medicina> lista){
 	int contador = 0;
 	for (Medicina medicina: lista){
