@@ -1,4 +1,6 @@
-package com.estudio.tatuajes;
+package com.estudio.tatuajes.infraestructura;
+
+import com.estudio.tatuajes.dominio.Tatuaje;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;

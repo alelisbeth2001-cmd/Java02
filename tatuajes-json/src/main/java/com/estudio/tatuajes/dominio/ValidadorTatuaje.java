@@ -1,4 +1,4 @@
-package com.estudio.tatuajes;
+package com.estudio.tatuajes.dominio;
 
 public class ValidadorTatuaje {
 
