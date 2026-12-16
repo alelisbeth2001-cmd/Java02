@@ -7,6 +7,9 @@ import java02.aplicacion.MedicinaRepositorioFactory;
 import java02.infraestructura.MedicinaRepositorio;
 import java02.presentacion.MedicinaHTML;
 import java.util.List;
+import java02.presentacion.MedicinaSalida;
+import java02.aplicacion.MedicinaSalidaFactory;
+
 
 public class Main {
     public static void main(String[] args) {
@@ -14,11 +17,12 @@ public class Main {
 
         MedicinaRepositorio repo = MedicinaRepositorioFactory.get(
                 config.getTipoArchivo(),
-                config.getNombreArchivo()
-        );
+                config.getNombreArchivo() );
+
         List<Medicina> lista = repo.getAll();
 
-        MedicinaHTML html = new MedicinaHTML();
-        html.show(lista);
+      MedicinaSalida salida = MedicinaSalidaFactory.get(
+			config.getTipoSalida());
+		salida.show(lista);
     }
 }

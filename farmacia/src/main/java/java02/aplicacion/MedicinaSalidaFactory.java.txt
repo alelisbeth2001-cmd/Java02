@@ -1,0 +1,26 @@
+package java02.aplicacion;
+
+import java02.dominio.Medicina;
+import java02.presentacion.MedicinaConsola;
+import java02.presentacion.MedicinaHTML;
+import java02.presentacion.MedicinaVentanaL;
+import java.util.List;
+
+public class MedicinaSalidaFactory{
+	
+
+	//Metodos
+	public MedicinaSalida get(String tipo, List<Medicina> lista){
+	switch(tipo){
+	case "Consola" -> 	{ return new MedicinaConsola(); }
+	case "HTML" -> 		{ return new MedicinaHTML (); }
+	case "Ventana" ->	{ return new MedicinaVentana();}
+	default -> 		{ throw new RuntimeException("El tipo de salida no esta disponible");}
+
+
+}
+
+}
+
+
+}

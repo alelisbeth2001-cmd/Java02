@@ -1,0 +1,13 @@
+[
+
+ {
+	"tipoArchivo"	:"JSON",
+	"nombreArchivo"	:"datos.json",
+	"tipoSalida"	:"HTML",
+	"nombreArchivoHTML" : "lista.html",
+	"nombrePlantillaHTML" : "plantillaHTML.txt"
+
+
+ }
+
+]
