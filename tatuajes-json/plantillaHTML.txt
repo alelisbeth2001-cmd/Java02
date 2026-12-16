@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de Tatuajes</title>
+</head>
+<body>
+    <h1>Catálogo de Tatuajes Validados</h1>
+    <ListaTatuajes>
+</body>
+</html>

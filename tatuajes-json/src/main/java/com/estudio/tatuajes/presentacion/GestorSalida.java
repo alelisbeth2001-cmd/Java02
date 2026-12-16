@@ -1,90 +1,61 @@
 package com.estudio.tatuajes.presentacion;
 
+import com.estudio.tatuajes.dominio.Configuracion;
 import com.estudio.tatuajes.dominio.Tatuaje;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-public class GestorSalida {
+public class GestorSalida implements TatuajeSalida {
 
-    public void mostrar(List<Tatuaje> lista, String tipoSalida) {
-        if (tipoSalida.equalsIgnoreCase("CONSOLA")) {
-            imprimirConsola(lista);
-        } else if (tipoSalida.equalsIgnoreCase("HTML")) {
-            generarHtml(lista);
-        } else if (tipoSalida.equalsIgnoreCase("LOG")) {
-            generarLog(lista);
-        } else {
-            System.out.println("Tipo de salida no soportado. Use CONSOLA, HTML o LOG.");
-        }
+    private Configuracion config;
+
+    public GestorSalida(Configuracion config) {
+        this.config = config;
     }
 
-    private void imprimirConsola(List<Tatuaje> lista) {
-        int contador = 0;
-        for (Tatuaje t : lista) {
-            contador++;
-            System.out.println(contador + " - " + t.toString());
-        }
-    }
-
-    private void generarLog(List<Tatuaje> lista) {
-        try {
-            StringBuilder sb = new StringBuilder("=== REPORTE DE TATUAJES VÁLIDOS ===\n");
+    @Override
+    public void show(List<Tatuaje> lista) {
+        if (config.getTipoSalida().equalsIgnoreCase("CONSOLA")) {
+            int contador = 0;
             for (Tatuaje t : lista) {
-                sb.append("[INFO] ").append(t.toString()).append("\n");
+                contador++;
+                System.out.println(contador + " - " + t.toString());
             }
-            Files.writeString(Path.of("tatuajes.log"), sb.toString());
-            System.out.println("Archivo 'tatuajes.log' generado correctamente.");
-        } catch (Exception e) {
-            System.err.println("Error al generar el archivo LOG: " + e.getMessage());
+        } else if (config.getTipoSalida().equalsIgnoreCase("HTML")) {
+            generarHtml(lista);
         }
     }
 
     private void generarHtml(List<Tatuaje> lista) {
-        StringBuilder html = new StringBuilder();
-        html.append("<!DOCTYPE html>\n");
-        html.append("<html lang=\"es\">\n");
-        html.append("<head>\n");
-        html.append("  <meta charset=\"UTF-8\">\n");
-        html.append("  <title>Catálogo de Tatuajes</title>\n");
-        html.append("</head>\n");
-        html.append("<body>\n");
-        html.append("  <h1>Catálogo de Tatuajes Validados</h1>\n");
-        html.append("  <table border=\"1\" cellpadding=\"8\">\n");
-        html.append("    <thead>\n");
-        html.append("      <tr>\n");
-        html.append("        <th>#</th>\n");
-        html.append("        <th>ID</th>\n");
-        html.append("        <th>Nombre</th>\n");
-        html.append("        <th>Insumos</th>\n");
-        html.append("        <th>Precio</th>\n");
-        html.append("      </tr>\n");
-        html.append("    </thead>\n");
-        html.append("    <tbody>\n");
-
-        int contador = 0;
-        for (Tatuaje t : lista) {
-            contador++;
-            html.append("      <tr>\n");
-            html.append("        <td>").append(contador).append("</td>\n");
-            html.append("        <td>").append(t.getId()).append("</td>\n");
-            html.append("        <td>").append(t.getNombre()).append("</td>\n");
-            html.append("        <td>").append(t.getInsumos()).append("</td>\n");
-            html.append("        <td>$").append(t.getPrecio()).append("</td>\n");
-            html.append("      </tr>\n");
-        }
-
-        html.append("    </tbody>\n");
-        html.append("  </table>\n");
-        html.append("</body>\n");
-        html.append("</html>");
-
         try {
-            Files.writeString(Path.of("tatuajes.html"), html.toString());
-            System.out.println("Archivo 'tatuajes.html' generado correctamente.");
+            StringBuilder tabla = new StringBuilder();
+            tabla.append("<table border=\"1\" cellpadding=\"8\">\n");
+            tabla.append("  <tr><th>#</th><th>ID</th><th>Nombre</th><th>Insumos</th><th>Precio</th></tr>\n");
+
+            int contador = 0;
+            for (Tatuaje t : lista) {
+                contador++;
+                tabla.append("  <tr>")
+                     .append("<td>").append(contador).append("</td>")
+                     .append("<td>").append(t.getId()).append("</td>")
+                     .append("<td>").append(t.getNombre()).append("</td>")
+                     .append("<td>").append(t.getInsumos()).append("</td>")
+                     .append("<td>$").append(t.getPrecio()).append("</td>")
+                     .append("</tr>\n");
+            }
+            tabla.append("</table>");
+
+            String plantilla = Files.readString(Path.of(config.getNombrePlantillaHTML()), StandardCharsets.UTF_8);
+            plantilla = plantilla.replace("<ListaTatuajes>", tabla.toString());
+
+            Files.writeString(Path.of(config.getNombreArchivoHTML()), plantilla, StandardCharsets.UTF_8);
+            System.out.println("Archivo '" + config.getNombreArchivoHTML() + "' generado correctamente.");
         } catch (Exception e) {
-            System.err.println("Error al generar el archivo HTML: " + e.getMessage());
+            throw new RuntimeException("Error al generar HTML: ", e);
         }
     }
 }
+
 

@@ -1,0 +1,7 @@
+{
+  "tipoArchivo": "JSON",
+  "nombreArchivo": "/tatuajes.json",
+  "tipoSalida": "HTML",
+  "nombreArchivoHTML": "tatuajes.html",
+  "nombrePlantillaHTML": "plantillaHTML.txt"
+}
