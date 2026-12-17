@@ -1,7 +1,7 @@
-{ 
-  "tipoArchivo": "JSON", 
-  "nombreArchivo": "datos.json", 
-  "tipoSalida": "Ventana", 
-  "nombreArchivoHTML": "medicinas.html", 
-  "nombrePlantillaHTML": "plantillaHTML.txt" 
+{
+  "tipoArchivo": "JSON",
+  "nombreArchivo": "datos/datos.json",
+  "tipoSalida": "Ventana",
+  "nombreArchivoHTML": "resultados/lista.html",
+  "nombrePlantillaHTML": "recursos/plantillaHTML.txt"
 }

@@ -1,25 +1,23 @@
 package java02.presentacion;
 
 import java02.dominio.Medicina;
-import java02.presentacion.MedicinaSalida;
+import java.awt.BorderLayout;
 import java.util.List;
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
 public class MedicinaVentana implements MedicinaSalida {
-    // atributos
     private String titulo;
     private int largo;
     private int alto;
 
-    // constructores
     public MedicinaVentana(String titulo, int largo, int alto) {
         this.titulo = titulo;
         this.largo = largo;
         this.alto = alto;
     }
 
-    // metodos
     @Override
     public void show(List<Medicina> lista) {
         SwingUtilities.invokeLater(() -> dibujar(lista));
@@ -31,24 +29,19 @@ public class MedicinaVentana implements MedicinaSalida {
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventana.setLocationRelativeTo(null);
 
-        // configurar la tabla
-        String[] columnas = {"Codigo", "Nombre de la Medicina", "Laboratorio", "Precio", "Cantidad"};
-        DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+        ventana.setLayout(new BorderLayout(10, 10));
 
-        for (Medicina medicina : lista) {
-            Object[] fila = {
-                medicina.getCodigo(),
-                medicina.getNombre(),
-                medicina.getLaboratorio(),
-                medicina.getPrecio(),
-                medicina.getCantidad()
-            };
-            modelo.addRow(fila);
-        }
+        MedicinaTabla tabla = new MedicinaTabla(lista);
+        MedicinaFormulario formulario = new MedicinaFormulario();
 
-        JTable tabla = new JTable(modelo);
-        JScrollPane panel = new JScrollPane(tabla);
-        ventana.add(panel);
+        // Panel contenedor para evitar que el formulario se estire verticalmente
+        JPanel panelLateral = new JPanel(new BorderLayout());
+        panelLateral.add(formulario.getPanel(), BorderLayout.NORTH);
+
+        // Formulario a la izquierda (WEST) y Tabla ocupando el centro (CENTER)
+        ventana.add(panelLateral, BorderLayout.WEST);
+        ventana.add(tabla.getPanel(), BorderLayout.CENTER);
+
         ventana.setVisible(true);
     }
 }

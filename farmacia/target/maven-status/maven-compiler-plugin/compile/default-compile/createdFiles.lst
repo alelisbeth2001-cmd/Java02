@@ -1,0 +1,16 @@
+java02\aplicacion\ConfiguracionServicio.class
+java02\aplicacion\MedicinaSalidaFactory.class
+java02\presentacion\MedicinaSalida.class
+java02\presentacion\MedicinaFormulario.class
+java02\aplicacion\MedicinaRepositorioFactory.class
+java02\infraestructura\MedicinaRepositorio.class
+java02\presentacion\MedicinaTabla.class
+java02\presentacion\MedicinaHTML.class
+java02\Main.class
+java02\dominio\Medicina.class
+java02\aplicacion\ConfiguracionFactory.class
+java02\dominio\Configuracion.class
+java02\infraestructura\MedicinaRepositorioJSON.class
+java02\presentacion\MedicinaVentana.class
+java02\infraestructura\MedicinaRepositorioTXT.class
+java02\presentacion\MedicinaConsola.class
