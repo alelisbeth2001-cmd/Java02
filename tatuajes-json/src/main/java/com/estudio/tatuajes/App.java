@@ -3,7 +3,6 @@ package com.estudio.tatuajes;
 import com.estudio.tatuajes.dominio.*;
 import com.estudio.tatuajes.aplicacion.*;
 import com.estudio.tatuajes.infraestructura.TatuajeRepositorio;
-import com.estudio.tatuajes.presentacion.GestorSalida;
 import com.estudio.tatuajes.presentacion.TatuajeSalida;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +26,7 @@ public class App {
             }
         }
 
-        TatuajeSalida salida = new GestorSalida(config);
+        TatuajeSalida salida = TatuajeSalidaFactory.get(config);
         salida.show(tatuajesValidos);
     }
 }
