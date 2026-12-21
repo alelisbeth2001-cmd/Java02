@@ -1,7 +1,10 @@
 {
-  "tipoArchivo": "JSON",
-  "nombreArchivo": "datos/datos.json",
-  "tipoSalida": "Ventana",
+  "tipoArchivo": "TXT",
+  "nombreArchivo": "datos/datos.txt",
+  "tipoSalida": "Consola",
   "nombreArchivoHTML": "resultados/lista.html",
-  "nombrePlantillaHTML": "recursos/plantillaHTML.txt"
+  "nombrePlantillaHTML": "recursos/plantillaHTML.txt",
+  "DB_DataBase": "jdbc:mysql://localhost3307/:farmaciadb",
+  "DB_User": "admin",
+  "DB_Password": "admin"
 }

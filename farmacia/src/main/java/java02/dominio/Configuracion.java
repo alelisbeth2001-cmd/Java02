@@ -1,46 +1,49 @@
 package java02.dominio;
 
-public class Configuracion{
-	//atributos
+import java.nio.file.Files;
+import java.nio.file.Path;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
-	private String tipoArchivo;
-	private String nombreArchivo;
-	private String tipoSalida;
-	private String nombreArchivoHTML;
-	private String nombrePlantillaHTML;
-//constructores
+public class Configuracion {
+    private static String ARCHIVOCONFIG = "configuracion.json";
 
-public Configuracion(){
-	this.tipoArchivo	= "";
-	this.nombreArchivo	= "";
-	this.tipoSalida		= "";
-	this.nombreArchivoHTML 	= "";
-	this.nombrePlantillaHTML= "";
-}
+    private String tipoArchivo;
+    private String nombreArchivo;
+    private String tipoSalida;
+    private String nombreArchivoHTML;
+    private String nombrePlantillaHTML;
+    private String dbDataBase;
+    private String dbUser;
+    private String dbPassword;
 
-	//constructor
-	public Configuracion (
-	String tipoArchivo,
-	String nombreArchivo,
-	String tipoSalida,
-	String nombreArchivoHTML,
-	String nombrePlantillaHTML
+    public Configuracion() {
+        try {
+            String contenido = Files.readString(Path.of(ARCHIVOCONFIG));
+            JsonElement elemento = JsonParser.parseString(contenido);
+            JsonObject fila = elemento.getAsJsonObject();
 
-  ){
-	this.tipoArchivo	= tipoArchivo;
-	this.nombreArchivo	= nombreArchivo;
-	this.tipoSalida		= tipoSalida;
-	this.nombreArchivoHTML 	= nombreArchivoHTML;
-	this.nombrePlantillaHTML = nombrePlantillaHTML;
+            this.tipoArchivo = fila.get("tipoArchivo").getAsString();
+            this.nombreArchivo = fila.get("nombreArchivo").getAsString();
+            this.tipoSalida = fila.get("tipoSalida").getAsString();
+            this.nombreArchivoHTML = fila.get("nombreArchivoHTML").getAsString();
+            this.nombrePlantillaHTML = fila.get("nombrePlantillaHTML").getAsString();
+            this.dbDataBase = fila.get("DB_DataBase").getAsString();
+            this.dbUser = fila.get("DB_User").getAsString();
+            this.dbPassword = fila.get("DB_Password").getAsString();
+        } catch (Exception e) {
+            throw new RuntimeException("Error al leer el archivo de configuracion", e);
+        }
+    }
 
-
-}
-
-	//métodos getters
-	public String getTipoArchivo()		{return tipoArchivo;}
-	public String getNombreArchivo()	{return nombreArchivo;}
-	public String getTipoSalida()		{return tipoSalida;}
-	public String getNombreArchivoHTML()	{return nombreArchivoHTML;}
-	public String getNombrePlantillaHTML()	{return nombrePlantillaHTML;}
-
+    public String getTipoArchivo() { return tipoArchivo; }
+    public String getTipoEntrada() { return tipoArchivo; }
+    public String getNombreArchivo() { return nombreArchivo; }
+    public String getTipoSalida() { return tipoSalida; }
+    public String getNombreArchivoHTML() { return nombreArchivoHTML; }
+    public String getNombrePlantillaHTML() { return nombrePlantillaHTML; }
+    public String getDB_Database() { return dbDataBase; }
+    public String getDB_User() { return dbUser; }
+    public String getDB_Password() { return dbPassword; }
 }

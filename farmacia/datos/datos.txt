@@ -1,3 +1,5 @@
 P23;Paracetamol Forte;BAYER;0.95;15
-A10;Acetaminofen;MK;1.45;20
-AS01;Aspirina;MK;0.50;25
+A12;Aspirina 500mg;BAYER;1.20;30
+O45;Omeprazol 20mg;PFIZER;10.75;65
+T08;Tapsin Forte;BAGO;0.35;80
+C91;Cario Aspirina;SANOFI;7.40;46

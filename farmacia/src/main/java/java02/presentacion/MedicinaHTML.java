@@ -2,8 +2,6 @@ package java02.presentacion;
 
 import java02.dominio.Medicina;
 import java02.dominio.Configuracion;
-import java02.aplicacion.ConfiguracionServicio;
-import java02.aplicacion.ConfiguracionFactory;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -37,14 +35,12 @@ public class MedicinaHTML implements MedicinaSalida {
         tabla += "</table>";
 
         try {
-	Configuracion config = ConfiguracionFactory.get();
-
-            String plantilla = Files.readString(Path.of(config.getNombrePlantillaHTML()));
+            Configuracion config = new Configuracion();
+            String plantilla = Files.readString(Path.of(config.getNombrePlantillaHTML()), StandardCharsets.UTF_8);
             plantilla = plantilla.replace("<ListaMedicinas>", tabla);
 
             Files.writeString(Path.of(config.getNombreArchivoHTML()), plantilla, StandardCharsets.UTF_8);
         } catch (Exception e) {
-		String mensaje = "Error al generar archivos de salida HTML";
             throw new RuntimeException("Error al generar HTML: ", e);
         }
     }
