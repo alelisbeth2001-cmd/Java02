@@ -16,7 +16,7 @@ public class Main {
 
         List<Medicina> lista = repo.getAll();
 
-        MedicinaSalida salida = MedicinaSalidaFactory.get(config.getTipoSalida());
+        MedicinaSalida salida = MedicinaSalidaFactory.get(config, repo);
         salida.show(lista);
     }
 }

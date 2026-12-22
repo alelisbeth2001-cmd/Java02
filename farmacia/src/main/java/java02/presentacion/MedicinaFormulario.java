@@ -1,59 +1,86 @@
 package java02.presentacion;
 
-import javax.swing.JLabel;
-import javax.swing.JTextField; 
-import javax.swing.JPanel;
-import javax.swing.JButton;
+import java02.dominio.Medicina;
 import java.awt.GridLayout;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
 
-public class MedicinaFormulario{
-	//Atributos
-	private JPanel panel;
-	//Constructor
-	public MedicinaFormulario(){
-	//creacion de etiquetas y campos
-	JLabel lblCodigo = new JLabel("Codigo:");
-	JTextField txtCodigo = new JTextField(12);
-	
-	JLabel lblNombre = new JLabel("Medicina:");
-	JTextField txtNombre = new JTextField(12);
+public class MedicinaFormulario {
+    private JPanel panel;
+    private JTextField txtId;
+    private JTextField txtNombre;
+    private JTextField txtPrecio;
+    private JTextField txtStock;
+    private JTextField txtLaboratorio;
+    private JButton btnGrabar;
+    private JButton btnBorrar;
 
-	JLabel lblLaboratorio = new JLabel("Laboratorio:");
-	JTextField txtLaboratorio = new JTextField(12);
+    public MedicinaFormulario() {
+        JLabel lblId = new JLabel("Id:");
+        JLabel lblNombre = new JLabel("Medicina:");
+        JLabel lblPrecio = new JLabel("Precio:");
+        JLabel lblStock = new JLabel("Stock:");
+        JLabel lblLaboratorio = new JLabel("Laboratorio:");
 
-	JLabel lblPrecio = new JLabel("Precio:");
-	JTextField txtPrecio = new JTextField(12);
+        this.txtId = new JTextField(12);
+        this.txtNombre = new JTextField(12);
+        this.txtPrecio = new JTextField(12);
+        this.txtStock = new JTextField(12);
+        this.txtLaboratorio = new JTextField(12);
 
-	JLabel lblCantidad = new JLabel("Cantidad:");
-	JTextField txtCantidad = new JTextField(12);
+        this.btnGrabar = new JButton("Grabar");
+        this.btnBorrar = new JButton("Borrar");
 
-	//creacion de botones
-	JButton btnGrabar = new JButton("Grabar");
-	JButton btnBorrar = new JButton("Borrar");
+        this.panel = new JPanel(new GridLayout(0, 2, 5, 5));
 
-	//Creacion de panel que contiene el formulario
-	this.panel = new JPanel(new GridLayout(0,2,5,5));
-	panel.add(lblCodigo);
-	panel.add(txtCodigo);
+        this.panel.add(lblId);
+        this.panel.add(this.txtId);
 
-	panel.add(lblNombre);
-	panel.add(txtNombre);
+        this.panel.add(lblNombre);
+        this.panel.add(this.txtNombre);
 
-	panel.add(lblLaboratorio);
-	panel.add(txtLaboratorio);
+        this.panel.add(lblPrecio);
+        this.panel.add(this.txtPrecio);
 
-	panel.add(lblPrecio);
-	panel.add(txtPrecio);
-	
+        this.panel.add(lblStock);
+        this.panel.add(this.txtStock);
 
-	panel.add(lblCantidad);
-	panel.add(txtCantidad);
+        this.panel.add(lblLaboratorio);
+        this.panel.add(this.txtLaboratorio);
 
-	panel.add(btnGrabar);
-	panel.add(btnBorrar);
-}
-	//Metodos
-	public JPanel getPanel(){return this.panel;}
+        this.panel.add(this.btnGrabar);
+        this.panel.add(this.btnBorrar);
+    }
 
+    public JPanel getPanel() { return this.panel; }
+    public JButton getBtnGrabar() { return this.btnGrabar; }
+    public JButton getBtnBorrar() { return this.btnBorrar; }
 
+    public void cargarDatos(Medicina medicina) {
+        this.txtId.setText(medicina.getCodigo());
+        this.txtNombre.setText(medicina.getNombre());
+        this.txtPrecio.setText(medicina.getPrecio());
+        this.txtStock.setText(medicina.getCantidad());
+        this.txtLaboratorio.setText(medicina.getLaboratorio());
+    }
+
+    public Medicina leerDatos() {
+        return new Medicina(
+            this.txtId.getText(),
+            this.txtNombre.getText(),
+            this.txtLaboratorio.getText(),
+            this.txtPrecio.getText(),
+            this.txtStock.getText()
+        );
+    }
+
+    public void limpiar() {
+        this.txtId.setText("");
+        this.txtNombre.setText("");
+        this.txtPrecio.setText("");
+        this.txtStock.setText("");
+        this.txtLaboratorio.setText("");
+    }
 }

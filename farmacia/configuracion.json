@@ -1,10 +1,10 @@
 {
-  "tipoArchivo": "TXT",
+  "tipoArchivo": "DB",
   "nombreArchivo": "datos/datos.txt",
-  "tipoSalida": "Consola",
+  "tipoSalida": "Ventana",
   "nombreArchivoHTML": "resultados/lista.html",
   "nombrePlantillaHTML": "recursos/plantillaHTML.txt",
-  "DB_DataBase": "jdbc:mysql://localhost3307/:farmaciadb",
+  "DB_DataBase": "jdbc:mysql://localhost:3307/farmaciadb",
   "DB_User": "admin",
   "DB_Password": "admin"
 }
