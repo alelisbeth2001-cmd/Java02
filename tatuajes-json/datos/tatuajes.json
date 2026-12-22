@@ -1,0 +1,62 @@
+[
+  {
+    "id": "TAT001",
+    "nombre": "Triceratops minimalista de línea continua",
+    "insumos": "Aguja 3RL, tinta negra fina, papel transfer, vaselina",
+    "precio": "55.00"
+  },
+  {
+    "id": "TAT002",
+    "nombre": "T-Rex geométrico pequeño",
+    "insumos": "Agujas 3RL y 5RL, tinta negra, stencil térmico, film protector",
+    "precio": "65.00"
+  },
+  {
+    "id": "TAT003",
+    "nombre": "Braquiosaurio cuello largo contorno",
+    "insumos": "Aguja 3RL, tinta negra, jabón neutro, crema calmante",
+    "precio": "50.00"
+  },
+  {
+    "id": "TAT004",
+    "nombre": "Estegosaurio minimalista con placas",
+    "insumos": "Aguja 5RL, tinta negra, papel transfer, guantes nitrilo",
+    "precio": "60.00"
+  },
+  {
+    "id": "TAT005",
+    "nombre": "Velociraptor silueta micro",
+    "insumos": "Aguja 1RL, tinta negra extra fina, stencil, gasas estériles",
+    "precio": "45.00"
+  },
+  {
+    "id": "TAT006",
+    "nombre": "Pterodáctilo en vuelo línea fina",
+    "insumos": "Aguja 3RL, tinta negra, papel transfer, venda adhesiva",
+    "precio": "50.00"
+  },
+  {
+    "id": "TAT007",
+    "nombre": "Esqueleto fósil de Triceratops mini",
+    "insumos": "Agujas 3RL y 5RL, tinta negra y diluyente de sombra, stencil",
+    "precio": "85.00"
+  },
+  {
+    "id": "TAT008",
+    "nombre": "Huella de dinosaurio minimalista",
+    "insumos": "Aguja 5RL, tinta negra, papel transfer, vaselina",
+    "precio": "40.00"
+  },
+  {
+    "id": "TAT009",
+    "nombre": "Diplodocus con luna creciente",
+    "insumos": "Aguja 3RL, tinta negra y punto blanco, film protector",
+    "precio": "70.00"
+  },
+  {
+    "id": "TAT010",
+    "nombre": "Anquilosaurio estilo origami",
+    "insumos": "Aguja 5RL, tinta negra, stencil térmico, crema cicatrizante",
+    "precio": "75.00"
+  }
+]

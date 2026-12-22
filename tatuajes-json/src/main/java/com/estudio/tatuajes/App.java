@@ -9,12 +9,9 @@ import java.util.List;
 
 public class App {
     public static void main(String[] args) {
-        Configuracion config = ConfiguracionServicio.cargar("configuracion.json");
+        Configuracion config = new Configuracion();
 
-        TatuajeRepositorio repo = TatuajeRepositorioFactory.get(
-                config.getTipoArchivo(),
-                config.getNombreArchivo()
-        );
+        TatuajeRepositorio repo = TatuajeRepositorioFactory.get(config);
 
         List<Tatuaje> tatuajesValidos = new ArrayList<>();
         for (Tatuaje t : repo.getAll()) {

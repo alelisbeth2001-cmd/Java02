@@ -1,24 +1,23 @@
 package com.estudio.tatuajes.presentacion;
 
 import com.estudio.tatuajes.dominio.Tatuaje;
+import java.awt.BorderLayout;
 import java.util.List;
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
 public class TatuajeVentana implements TatuajeSalida {
-    // atributos
     private String titulo;
     private int largo;
     private int alto;
 
-    // constructores
     public TatuajeVentana(String titulo, int largo, int alto) {
         this.titulo = titulo;
         this.largo = largo;
         this.alto = alto;
     }
 
-    // metodos
     @Override
     public void show(List<Tatuaje> lista) {
         SwingUtilities.invokeLater(() -> dibujar(lista));
@@ -30,23 +29,17 @@ public class TatuajeVentana implements TatuajeSalida {
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventana.setLocationRelativeTo(null);
 
-        // configurar la tabla
-        String[] columnas = {"ID", "Nombre del Tatuaje", "Insumos", "Precio"};
-        DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+        ventana.setLayout(new BorderLayout(10, 10));
 
-        for (Tatuaje tatuaje : lista) {
-            Object[] fila = {
-                tatuaje.getId(),
-                tatuaje.getNombre(),
-                tatuaje.getInsumos(),
-                "$" + tatuaje.getPrecio()
-            };
-            modelo.addRow(fila);
-        }
+        TatuajeTabla tabla = new TatuajeTabla(lista);
+        TatuajeFormulario formulario = new TatuajeFormulario();
 
-        JTable tabla = new JTable(modelo);
-        JScrollPane panel = new JScrollPane(tabla);
-        ventana.add(panel);
+        JPanel panelLateral = new JPanel(new BorderLayout());
+        panelLateral.add(formulario.getPanel(), BorderLayout.NORTH);
+
+        ventana.add(panelLateral, BorderLayout.WEST);
+        ventana.add(tabla.getPanel(), BorderLayout.CENTER);
+
         ventana.setVisible(true);
     }
 }

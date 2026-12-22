@@ -1,7 +1,10 @@
 {
   "tipoArchivo": "JSON",
-  "nombreArchivo": "/tatuajes.json",
+  "nombreArchivo": "datos/tatuajes.json",
   "tipoSalida": "Ventana",
-  "nombreArchivoHTML": "tatuajes.html",
-  "nombrePlantillaHTML": "plantillaHTML.txt"
+  "nombreArchivoHTML": "resultados/tatuajes.html",
+  "nombrePlantillaHTML": "recursos/plantillaHTML.txt",
+  "DB_Database": "jdbc:mysql://localhost:3307/tatuajesdb",
+  "DB_User": "admin",
+  "DB_Password": "admin"
 }
