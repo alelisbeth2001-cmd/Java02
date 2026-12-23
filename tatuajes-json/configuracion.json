@@ -1,5 +1,5 @@
 {
-  "tipoArchivo": "JSON",
+  "tipoArchivo": "DB",
   "nombreArchivo": "datos/tatuajes.json",
   "tipoSalida": "Ventana",
   "nombreArchivoHTML": "resultados/tatuajes.html",

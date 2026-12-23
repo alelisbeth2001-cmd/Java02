@@ -23,7 +23,7 @@ public class App {
             }
         }
 
-        TatuajeSalida salida = TatuajeSalidaFactory.get(config);
+        TatuajeSalida salida = TatuajeSalidaFactory.get(config, repo);
         salida.show(tatuajesValidos);
     }
 }

@@ -8,8 +8,11 @@ import javax.swing.table.DefaultTableModel;
 
 public class TatuajeTabla {
     private JScrollPane panel;
+    private JTable tabla;
+    private List<Tatuaje> lista;
 
     public TatuajeTabla(List<Tatuaje> lista) {
+        this.lista = lista;
         String[] columnas = {"ID", "Nombre del Tatuaje", "Insumos", "Precio"};
         DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
 
@@ -18,16 +21,23 @@ public class TatuajeTabla {
                 tatuaje.getId(),
                 tatuaje.getNombre(),
                 tatuaje.getInsumos(),
-                "$" + tatuaje.getPrecio()
+                tatuaje.getPrecio()
             };
             modelo.addRow(fila);
         }
 
-        JTable tabla = new JTable(modelo);
-        this.panel = new JScrollPane(tabla);
+        this.tabla = new JTable(modelo);
+        this.panel = new JScrollPane(this.tabla);
     }
 
-    public JScrollPane getPanel() {
-        return this.panel;
+    public JScrollPane getPanel() { return this.panel; }
+    public JTable getTabla() { return this.tabla; }
+
+    public Tatuaje getTatuajeSeleccionado() {
+        int fila = this.tabla.getSelectedRow();
+        if (fila >= 0 && fila < this.lista.size()) {
+            return this.lista.get(fila);
+        }
+        return null;
     }
 }
